@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --cv-primary: #409444;
+  --cv-primary-dark: #264D28;
+  --cv-primary-ink: #264D28;
+  --cv-sage: #8BA38E;
+  --cv-earth: #409444;
+  --cv-earth-dark: #0D141A;
+  --cv-earth-soft: #E8F3E8;
+  --cv-accent: #6BBF59;
+  --cv-dark-surface: #0D141A;
+  --cv-dark-card: #17222B;
+  --cv-light-green: #DCE6DD;
+}
+
+@theme {
+  --font-display: "Roboto Condensed", system-ui, sans-serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F3F7F3;
+    color: #0D141A;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Deep slate-charcoal & forest green band derived from the Millers Land Services palette (#0D141A, #264D28, #409444) */
+.wood-grain-band {
+  background-color: var(--cv-dark-surface);
+  background-image:
+    radial-gradient(ellipse at 14% 0%, rgba(64, 148, 68, 0.22), transparent 52%),
+    radial-gradient(ellipse at 86% 100%, rgba(38, 77, 40, 0.42), transparent 58%),
+    radial-gradient(ellipse at 50% 10%, rgba(23, 34, 43, 0.55), transparent 52%);
+}
+
+/* Print Stylesheet — Ensures Contractor Proposal Prints Cleanly on Letter Paper */
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #proposal-print-root,
+  #proposal-print-root * {
+    visibility: visible;
+  }
+
+  #proposal-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #ffffff !important;
+  }
+}
